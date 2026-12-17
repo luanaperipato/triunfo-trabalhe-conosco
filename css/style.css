@@ -44,6 +44,7 @@ form { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 16px
 .f small { font-weight: 500; color: var(--muted); font-size: 12px; }
 .f input, .f select, .f textarea { font: inherit; font-weight: 400; font-size: 16px; color: var(--txt); background: #fff; border: 2px solid var(--line); border-radius: 5px; padding: 9px 12px; min-height: 48px; width: 100%; }
 .f textarea { min-height: 88px; resize: vertical; line-height: 1.45; }
+.f:has(textarea) { justify-content: flex-start; align-self: start; }
 .f input:disabled { background: #F4F4F4; color: var(--muted); }
 .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--ac); }
 .f input[type=file] { padding: 9px 10px; border-style: dashed; cursor: pointer; }
@@ -119,13 +120,18 @@ form { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 16px
   .g:not(.k) > .c4, .g:not(.k) > .c6, .g:not(.k) > .c12 { grid-column: span 2; }
 }
 @container sec (max-width: 520px) {
-  .sec .g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
-  .sec .g > .c2, .sec .g > .c3, .sec .g > .c4, .sec .g > .c6, .sec .g > .c12 { grid-column: span 2; }
-  .sec .g > .h { grid-column: span 1; }
+  .sec .g:not(.k) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  .sec .g:not(.k) > .c2, .sec .g:not(.k) > .c3, .sec .g:not(.k) > .c4, .sec .g:not(.k) > .c6, .sec .g:not(.k) > .c12 { grid-column: span 2; }
+  .sec .g:not(.k) > .h { grid-column: span 1; }
   .ih { display: flex; }
   .wo { display: none; }
 }
-@container sec (max-width: 340px) { .sec .g > .h.h { grid-column: span 2; } }
+@container sec (max-width: 440px) {
+  .sec .g.k { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  .sec .g.k > .c2, .sec .g.k > .c3, .sec .g.k > .c4, .sec .g.k > .c6, .sec .g.k > .c12 { grid-column: span 2; }
+  .sec .g.k > .h { grid-column: span 1; }
+}
+@container sec (max-width: 340px) { .sec .g > .h.h.h { grid-column: span 2; } }
 
 /* Ajuste por largura da página */
 @container page (max-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr); } }
