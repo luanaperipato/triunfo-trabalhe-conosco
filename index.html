@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabalhe Conosco | Triunfo Dent's</title>
+<meta name="description" content="Quer fazer parte da equipe da Triunfo Dent's? Preencha seus dados e anexe seu currículo.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="cq">
+
+<section class="hero">
+  <picture>
+    <source srcset="assets/banner.webp" type="image/webp">
+    <img class="hero-img" src="assets/banner.jpg" alt="" width="1920" height="1080">
+  </picture>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <h1 class="ttl">Trabalhe Conosco</h1>
+    <div class="hero-line"></div>
+    <p class="sub">Quer fazer parte da equipe da Triunfo Dent's? Preencha seus dados e anexe seu currículo.</p>
+  </div>
+  <a class="hero-arrow" href="#formulario" aria-label="Ir para o formulário"><svg width="33" height="52" viewBox="0 0 320 512" fill="#363D49" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></a>
+</section>
+
+<div class="wrap" id="formulario">
+<p class="req-note">Campos com <b>*</b> são obrigatórios.</p>
+<p class="demo-note" id="demo-note" hidden>Versão de teste: os dados preenchidos aqui não são enviados nem salvos.</p>
+
+<div class="done" id="done" hidden>
+  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C10B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+  <h2>Candidatura enviada!</h2>
+  <p>Recebemos seus dados e seu currículo. Se o seu perfil combinar com alguma vaga, entraremos em contato.</p>
+  <button type="button" class="add" id="btn-again">Enviar outra candidatura</button>
+</div>
+
+<!-- Para salvar as candidaturas, preencha data-endpoint com o endereço que recebe o envio (ex.: o do plugin no WordPress). Vazio = modo de teste. -->
+<form id="tc-form" novalidate data-endpoint="" enctype="multipart/form-data">
+
+  <div class="no progress">
+    <div class="progress-head"><span class="progress-n">Etapa <span id="step-n">1</span> de 4</span><span class="progress-name" id="step-name">Dados pessoais</span></div>
+    <div class="progress-bar"><div class="seg on"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+  </div>
+
+  <!-- ETAPA 1 -->
+  <div class="st on" data-step="1">
+    <section class="sec">
+      <h2>1. Identificação e contato</h2>
+      <div class="g">
+        <label class="f c6"><span>Nome completo <i>*</i></span><input type="text" name="nome" autocomplete="name" required></label>
+        <label class="f c3 h"><span>Nascimento <i>*</i></span><input type="text" name="nascimento" inputmode="numeric" placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" data-mask="data" required></label>
+        <label class="f c3 h"><span>CPF <i>*</i></span><input type="text" name="cpf" inputmode="numeric" placeholder="000.000.000-00" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" maxlength="14" data-mask="cpf" required></label>
+        <label class="f c3"><span>Telefone (com DDD) <i>*</i></span><input type="tel" name="telefone" autocomplete="tel" placeholder="(00) 00000-0000" pattern="\(\d{2}\) \d{4,5}-\d{4}" maxlength="15" data-mask="tel" required></label>
+        <label class="f c3"><span>E-mail <i>*</i></span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="nome@email.com" required></label>
+        <label class="f c3"><span>LinkedIn <small>(opcional)</small></span><input type="url" name="linkedin" inputmode="url" placeholder="https://linkedin.com/in/..."></label>
+        <label class="f c3"><span>Portfólio / site <small>(opcional)</small></span><input type="url" name="portfolio" inputmode="url" placeholder="https://"></label>
+      </div>
+    </section>
+    <div class="pair">
+      <section class="sec">
+        <h2>2. Localização</h2>
+        <div class="g k">
+          <label class="f c4"><span>Cidade <i>*</i></span><input type="text" name="cidade" autocomplete="address-level2" required></label>
+          <label class="f c2 h"><span>Estado <i>*</i></span><select name="estado" id="uf" required><option value="">UF</option></select></label>
+          <label class="f c3 h"><span>CEP <i>*</i></span><input type="text" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" pattern="\d{5}-\d{3}" maxlength="9" data-mask="cep" required></label>
+          <label class="f c3"><span>Bairro <i>*</i></span><input type="text" name="bairro" required></label>
+        </div>
+      </section>
+      <section class="sec">
+        <h2>3. Objetivo profissional</h2>
+        <div class="g k">
+          <label class="f c6"><span>Cargo desejado <i>*</i></span><input type="text" name="cargo_desejado" required></label>
+          <label class="f c6"><span>Área de interesse <i>*</i></span><input type="text" name="area_interesse" required></label>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ETAPA 2 -->
+  <div class="st" data-step="2">
+    <section class="sec">
+      <h2>4. Formação acadêmica</h2>
+      <div class="list" data-list="formacao" data-label="Formação"></div>
+      <button type="button" class="add" data-add="formacao">+ Adicionar formação</button>
+    </section>
+    <section class="sec">
+      <h2>5. Cursos complementares e certificações</h2>
+      <label class="chk opt-out"><input type="checkbox" name="sem_cursos" value="sim" data-optout="grp-cursos">Não tenho cursos complementares ou certificações</label>
+      <fieldset class="grp" id="grp-cursos">
+        <div class="list" data-list="curso" data-label="Curso"></div>
+        <button type="button" class="add" data-add="curso">+ Adicionar curso ou certificação</button>
+      </fieldset>
+    </section>
+  </div>
+
+  <!-- ETAPA 3 -->
+  <div class="st" data-step="3">
+    <section class="sec">
+      <h2>6. Experiência profissional</h2>
+      <label class="chk opt-out"><input type="checkbox" name="sem_experiencia" value="sim" data-optout="grp-exp">Não tenho experiência profissional</label>
+      <fieldset class="grp" id="grp-exp">
+        <div class="list" data-list="experiencia" data-label="Experiência"></div>
+        <button type="button" class="add" data-add="experiencia">+ Adicionar experiência</button>
+      </fieldset>
+    </section>
+    <section class="sec">
+      <h2>7. Competências</h2>
+      <p class="hint">Digite e aperte Enter (ou toque em +) para adicionar cada item.</p>
+      <div class="g">
+        <div class="f c4 tags" data-key="hard_skills">
+          <label for="comp-hard">Competências técnicas (hard skills) <i>*</i></label>
+          <div class="tg"><input id="comp-hard" type="text" placeholder="Ex.: Atendimento ao cliente" enterkeyhint="enter" autocomplete="off" required><button type="button" class="plus" aria-label="Adicionar competência técnica"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <input type="hidden" name="hard_skills" value="">
+          <div class="chips"></div>
+        </div>
+        <div class="f c4 tags" data-key="soft_skills">
+          <label for="comp-soft">Comportamentais (soft skills) <i>*</i></label>
+          <div class="tg"><input id="comp-soft" type="text" placeholder="Ex.: Trabalho em equipe" enterkeyhint="enter" autocomplete="off" required><button type="button" class="plus" aria-label="Adicionar competência comportamental"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <input type="hidden" name="soft_skills" value="">
+          <div class="chips"></div>
+        </div>
+        <div class="f c4 tags" data-key="ferramentas">
+          <label for="comp-tools">Ferramentas e tecnologias <i>*</i></label>
+          <div class="tg"><input id="comp-tools" type="text" placeholder="Ex.: Pacote Office" enterkeyhint="enter" autocomplete="off" required><button type="button" class="plus" aria-label="Adicionar ferramenta ou tecnologia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <input type="hidden" name="ferramentas" value="">
+          <div class="chips"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ETAPA 4 -->
+  <div class="st" data-step="4">
+    <div class="pair">
+      <section class="sec">
+        <h2>8. Idiomas <span class="opt">(opcional)</span></h2>
+        <div class="list" data-list="idioma" data-label="Idioma"></div>
+        <button type="button" class="add" data-add="idioma">+ Adicionar idioma</button>
+      </section>
+      <section class="sec">
+        <h2>9. Arquivos</h2>
+        <label class="f"><span>Anexar currículo <i>*</i> <small>(somente PDF, até 5 MB)</small></span><input type="file" name="curriculo" id="curriculo" accept=".pdf,application/pdf" required></label>
+      </section>
+    </div>
+    <div class="ok">
+      <label class="chk lgpd"><input type="checkbox" name="lgpd" value="sim" required><span>Autorizo a Triunfo Dent's a usar os dados informados apenas para processos seletivos, conforme a LGPD. <b>*</b></span></label>
+      <button type="submit" class="send dsk">Enviar candidatura</button>
+    </div>
+  </div>
+
+  <p class="send-error" id="send-error" role="alert" hidden></p>
+
+  <div class="no nav">
+    <button type="button" class="ghost" id="btn-prev" hidden>Voltar</button>
+    <button type="button" class="send" id="btn-next">Continuar</button>
+    <button type="submit" class="send" id="btn-submit-m" hidden>Enviar candidatura</button>
+  </div>
+
+</form>
+</div>
+</div>
+
+<!-- Modelos dos itens que se repetem -->
+<template id="tpl-formacao">
+  <div class="g">
+    <label class="f c3"><span>Nível de escolaridade <i>*</i></span><select name="nivel[]" required><option value="">Selecione</option><option>Ensino fundamental</option><option>Ensino médio</option><option>Curso técnico</option><option>Tecnólogo</option><option>Graduação</option><option>Pós-graduação</option><option>MBA</option><option>Mestrado</option><option>Doutorado</option></select></label>
+    <label class="f c3"><span>Curso <small>(opcional)</small></span><input type="text" name="curso[]"></label>
+    <label class="f c2"><span>Instituição <i>*</i></span><input type="text" name="instituicao[]" required></label>
+    <label class="f c2 h"><span>Situação <i>*</i></span><select name="situacao[]" required><option value="">Selecione</option><option>Concluído</option><option>Em andamento</option></select></label>
+    <label class="f c2 h"><span>Conclusão <i>*</i></span><input type="text" name="conclusao[]" inputmode="numeric" placeholder="mm/aaaa" title="Data ou previsão de conclusão" pattern="\d{2}/\d{4}" maxlength="7" data-mask="mes" required></label>
+  </div>
+</template>
+<template id="tpl-curso">
+  <div class="g">
+    <label class="f c4"><span>Nome do curso / certificação <i>*</i></span><input type="text" name="cert_nome[]" required></label>
+    <label class="f c4"><span>Instituição <i>*</i></span><input type="text" name="cert_instituicao[]" required></label>
+    <label class="f c2 h"><span>Carga horária <i>*</i></span><input type="number" name="cert_horas[]" inputmode="numeric" min="1" placeholder="horas" required></label>
+    <label class="f c2 h"><span>Ano de conclusão <i>*</i></span><input type="number" name="cert_ano[]" inputmode="numeric" min="1950" max="2100" placeholder="aaaa" required></label>
+  </div>
+</template>
+<template id="tpl-experiencia">
+  <div class="g">
+    <label class="f c4"><span>Empresa <i>*</i></span><input type="text" name="empresa[]" required></label>
+    <label class="f c4"><span>Cargo <i>*</i></span><input type="text" name="cargo[]" required></label>
+    <label class="f c2 h"><span>Início <i>*</i></span><input type="text" name="inicio[]" inputmode="numeric" placeholder="mm/aaaa" pattern="\d{2}/\d{4}" maxlength="7" data-mask="mes" required></label>
+    <div class="f c2 h">
+      <div class="term-head"><span>Término <i>*</i></span><label class="chk"><input type="checkbox" class="atual">Atual</label></div>
+      <input type="text" name="termino[]" class="termino" aria-label="Término" inputmode="numeric" placeholder="mm/aaaa" pattern="\d{2}/\d{4}" maxlength="7" data-mask="mes" required>
+      <input type="hidden" name="atual[]" class="atual-val" value="nao">
+    </div>
+    <label class="f c6"><span>Principais atividades <i>*</i></span><textarea name="atividades[]" rows="3" required></textarea></label>
+    <label class="f c6"><span>Entregas / resultados <i>*</i></span><textarea name="resultados[]" rows="3" required></textarea></label>
+  </div>
+</template>
+<template id="tpl-idioma">
+  <div class="g k">
+    <label class="f c6 h"><span>Idioma</span><input type="text" name="idioma[]" class="idioma" placeholder="Ex.: Inglês"></label>
+    <label class="f c6 h"><span>Nível</span><select name="idioma_nivel[]" class="idioma-nivel"><option value="">Selecione</option><option>Básico</option><option>Intermediário</option><option>Avançado</option><option>Fluente</option></select></label>
+  </div>
+</template>
+
+<script src="js/form.js"></script>
+</body>
+</html>
