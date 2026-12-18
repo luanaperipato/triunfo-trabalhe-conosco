@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div class="cq">
@@ -53,9 +53,10 @@
     <section class="sec">
       <h2>1. Identificação e contato</h2>
       <div class="g">
-        <label class="f c6"><span>Nome completo <i>*</i></span><input type="text" name="nome" autocomplete="name" required></label>
-        <label class="f c3 h"><span>Nascimento <i>*</i></span><input type="text" name="nascimento" inputmode="numeric" placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" data-mask="data" required></label>
+        <label class="f c4"><span>Nome completo <i>*</i></span><input type="text" name="nome" autocomplete="name" required></label>
+        <label class="f c2 h"><span>Nascimento <i>*</i></span><input type="text" name="nascimento" inputmode="numeric" placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" data-mask="data" required></label>
         <label class="f c3 h"><span>CPF <i>*</i></span><input type="text" name="cpf" inputmode="numeric" placeholder="000.000.000-00" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" maxlength="14" data-mask="cpf" required></label>
+        <label class="f c3"><span>Estado civil <i>*</i></span><select name="estado_civil" required><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Viúvo(a)</option><option>Divorciado(a)</option><option>Concubinato(a)</option><option>Separado(a) Judicialmente</option><option>União Estável</option></select></label>
         <label class="f c3"><span>Telefone (com DDD) <i>*</i></span><input type="tel" name="telefone" autocomplete="tel" placeholder="(00) 00000-0000" pattern="\(\d{2}\) \d{4,5}-\d{4}" maxlength="15" data-mask="tel" required></label>
         <label class="f c3"><span>E-mail <i>*</i></span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="nome@email.com" required></label>
         <label class="f c3"><span>LinkedIn <small>(opcional)</small></span><input type="url" name="linkedin" inputmode="url" placeholder="https://linkedin.com/in/..."></label>
@@ -205,6 +206,6 @@
   </div>
 </template>
 
-<script src="js/form.js?v=3"></script>
+<script src="js/form.js?v=4"></script>
 </body>
 </html>
